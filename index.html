@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>анти ии qwen академия | математика | методические рекомендации</title>
+  <meta name="description" content="Бесплатный социальный офлайн-проект. Методические рекомендации для учителей по преподаванию математики в образовательных организациях с высокой долей обучающихся с рисками учебной неуспешности. Белый фон, чёрные буквы.">
+
+  <!-- favicon.ico должен лежать рядом с index.html -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="favicon.ico">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #ffffff;
+      color: #000000;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      text-decoration: none;
+      border-bottom: 2px solid #000000;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid #000000;
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      background: #000000;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 0 0 10px 0;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #ffffff;
+      border-bottom: 2px solid #000000;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #000000;
+      border-radius: 14px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .brand-logo,
+    .brand-logo-fallback {
+      width: 46px;
+      height: 46px;
+      display: block;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+    }
+
+    .logo-wrap.img-error .brand-logo {
+      display: none;
+    }
+
+    .logo-wrap.img-error .brand-logo-fallback {
+      display: block;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      color: #000000;
+      font-size: 12px;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #000000;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      border-bottom-color: #000000;
+      text-decoration: none;
+    }
+
+    main {
+      padding-bottom: 40px;
+    }
+
+    section {
+      padding: 28px 0;
+      scroll-margin-top: 96px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.05;
+      margin: 16px 0;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      margin: 0 0 14px;
+      line-height: 1.15;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin: 20px 0 10px;
+      line-height: 1.25;
+    }
+
+    h4 {
+      font-size: 16px;
+      margin: 16px 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid #000000;
+      border-radius: 999px;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 850;
+      line-height: 1.2;
+    }
+
+    .lead {
+      color: #000000;
+      max-width: 72ch;
+      font-size: 16px;
+    }
+
+    .note {
+      color: #000000;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #000000;
+      background: #ffffff;
+      color: #000000;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 850;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 15px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+      border-bottom: 2px solid #000000;
+    }
+
+    .btn.small {
+      padding: 9px 12px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 42px 0 24px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid #000000;
+      border-radius: 22px;
+      padding: 22px;
+      background: #ffffff;
+    }
+
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .metric {
+      border: 1px solid #000000;
+      border-radius: 16px;
+      padding: 14px;
+      background: #ffffff;
+      min-height: 78px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: #000000;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .card {
+      border: 1px solid #000000;
+      border-radius: 18px;
+      padding: 18px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid #000000;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 850;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .callout {
+      border: 1px solid #000000;
+      border-left: 6px solid #000000;
+      padding: 14px 16px;
+      margin: 14px 0;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.95rem;
+      break-inside: auto;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 900;
+      padding-bottom: 8px;
+    }
+
+    th,
+    td {
+      border: 1px solid #000000;
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #ffffff;
+      font-weight: 900;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .checklist li {
+      position: relative;
+      border: 1px solid #000000;
+      border-radius: 14px;
+      padding: 12px 14px 12px 42px;
+      background: #ffffff;
+      margin-bottom: 0;
+      break-inside: avoid;
+    }
+
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .algorithm {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .algorithm li {
+      position: relative;
+      padding-left: 44px;
+      margin-bottom: 0;
+      break-inside: avoid;
+    }
+
+    .algorithm li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #000000;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      background: #ffffff;
+    }
+
+    .svg-wrap {
+      border: 1px solid #000000;
+      background: #ffffff;
+      padding: 10px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .graph-questions {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .graph-questions li {
+      margin-bottom: 6px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .support-card {
+      border: 2px solid #000000;
+      border-radius: 24px;
+      padding: 24px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+
+    .support-card h2 {
+      margin-top: 0;
+    }
+
+    .phone {
+      font-weight: 900;
+      text-decoration: none;
+      border-bottom: 2px dashed #000000;
+      color: #000000;
+      white-space: nowrap;
+    }
+
+    .phone:hover {
+      border-bottom-style: solid;
+      text-decoration: none;
+    }
+
+    .inline-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    footer {
+      padding: 28px 0 46px;
+      color: #000000;
+      text-align: center;
+      border-top: 2px solid #000000;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+
+    #toastRegion {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1000;
+      display: grid;
+      gap: 10px;
+      max-width: min(380px, calc(100vw - 32px));
+    }
+
+    .toast {
+      padding: 12px 14px;
+      border: 2px solid #000000;
+      border-radius: 14px;
+      background: #ffffff;
+      font-weight: 850;
+    }
+
+    .toast.error {
+      background: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 8px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+    }
+
+    @media print {
+      header,
+      nav,
+      .actions,
+      .btn,
+      button,
+      #toastRegion,
+      .skip-link {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 12pt;
+      }
+
+      .container {
+        width: 100%;
+      }
+
+      section {
+        padding: 12px 0;
+      }
+
+      .panel,
+      .card,
+      .support-card,
+      .callout,
+      .svg-wrap {
+        background: #ffffff;
+        break-inside: avoid;
+      }
+
+      table {
+        font-size: 10.5pt;
+      }
+
+      a[href^="http"]::after,
+      a[href^="tel"]::after {
+        content: " (" attr(href) ")";
+        font-size: 90%;
+        color: #000000;
+      }
+
+      .support-card {
+        border: 1px solid #000000;
+      }
+
+      .phone {
+        border-bottom: 1px solid #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <span class="logo-wrap">
+          <img
+            class="brand-logo"
+            src="favicon.ico"
+            alt="Логотип анти ии qwen академия"
+            onerror="this.parentElement.classList.add('img-error')"
+          >
+          <svg class="brand-logo-fallback" viewBox="0 0 64 64" role="img" aria-label="Запасной логотип анти ии qwen академия">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#000000"></rect>
+            <circle cx="30" cy="30" r="16" fill="none" stroke="#ffffff" stroke-width="5"></circle>
+            <path d="M40 40 L52 52" stroke="#ffffff" stroke-width="6" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div>
+          <strong>анти ии qwen академия</strong>
+          <small>методические рекомендации • математика • 2027</small>
+        </div>
+      </div>
+
+      <nav aria-label="Основная навигация">
+        <a href="#why">зачем</a>
+        <a href="#diagnostics">диагностика</a>
+        <a href="#representations">представления</a>
+        <a href="#problems-base">базовый</a>
+        <a href="#problems-profile">профиль</a>
+        <a href="#program">программа</a>
+        <a href="#methods">методика</a>
+        <a href="#graphics">графики</a>
+        <a href="#assessment">оценивание</a>
+        <a href="#checklist">чек-лист</a>
+        <a href="#about">о проекте</a>
+        <a href="#support">поддержать</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" id="top">
+      <div>
+        <span class="badge">бесплатный социальный офлайн-проект</span>
+        <h1>методические рекомендации по математике</h1>
+        <p class="lead">
+          Преподавание учебного предмета в образовательных организациях с высокой долей
+          обучающихся с рисками учебной неуспешности. Математика: базовый и профильный уровни.
+        </p>
+        <p class="lead">
+          Рекомендации содержат подходы к корректировке образовательных программ, пример
+          программы компенсирующего уровня, советы по изменению методики работы учителя-предметника,
+          организацию подготовки к экзамену, работу с графиками, таблицами, геометрическими схемами
+          и формирующее оценивание.
+        </p>
+
+        <div class="actions">
+          <button class="btn" type="button" onclick="window.print()">Печать / PDF</button>
+          <a class="btn" href="#graphics">Графики и схемы</a>
+          <a class="btn" href="#checklist">Чек-лист учителя</a>
+          <a class="btn" href="#support">Поддержать проект</a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Краткая информация о документе">
+        <h3>Быстрые ориентиры</h3>
+        <div class="metrics">
+          <div class="metric">
+            <strong>2</strong>
+            <span>уровня ЕГЭ</span>
+          </div>
+          <div class="metric">
+            <strong>9</strong>
+            <span>групп участников</span>
+          </div>
+          <div class="metric">
+            <strong>6</strong>
+            <span>графиков и схем</span>
+          </div>
+          <div class="metric">
+            <strong>0</strong>
+            <span>сбора данных</span>
+          </div>
+        </div>
+
+        <p class="note">
+          Основа: методические рекомендации И.В. Ященко, А.В. Семенова, 2020 г.
+        </p>
+        <p class="note">
+          Перед публичным использованием сверяйте нумерацию, формат и критерии
+          экзаменационных заданий с актуальной спецификацией текущего года.
+        </p>
+      </aside>
+    </section>
+
+    <section id="why">
+      <h2>1. Зачем нужен проект</h2>
+      <p>
+        Частой причиной учебной неуспешности обучающихся является слабая сформированность
+        метапредметных умений и/или существенные пробелы в базовой предметной подготовке.
+      </p>
+      <p>
+        Диагностика обучающихся с трудностями в учебной деятельности позволяет выявить причины
+        затруднений: слабая сформированность читательских навыков, элементарных математических
+        представлений, чувства числа, пространственных представлений, навыков счёта, навыков
+        самоорганизации, а также конкретные проблемы в предметной подготовке.
+      </p>
+      <p>
+        Математика отличается высоким уровнем абстракции. Поэтому специфическим для обучения
+        математике является принцип приоритета понимания над запоминанием. Слабоуспевающий ученик
+        часто не «не хочет учиться», а не понимает, как связаны условие, формула, график, рисунок,
+        таблица и ответ.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Главный принцип:</strong> по итогам диагностики складывается содержательная
+          картина проблем в обучении каждого класса, которая берётся за основу адресной корректировки
+          методики работы учителя и образовательных программ.
+        </p>
+      </div>
+    </section>
+
+    <section id="diagnostics">
+      <h2>2. Диагностика и формы работы</h2>
+      <p>
+        В зависимости от распространённости среди учеников класса конкретной проблемы
+        выбираются индивидуальные или групповые формы организации учебной работы.
+      </p>
+
+      <table>
+        <caption>Направления компенсации пробелов</caption>
+        <thead>
+          <tr>
+            <th>Проблема</th>
+            <th>Рекомендуемое действие</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Проблемы с грамотностью чтения и информационной грамотностью</td>
+            <td>
+              Больше внимания уделять работе с текстом учебника, детальному разбору содержания
+              выдаваемых обучающимся заданий, умению выделять данные, вопрос и единицы измерения.
+            </td>
+          </tr>
+          <tr>
+            <td>Слабая самоорганизация и самокоррекция</td>
+            <td>
+              Акцент на развитие навыков контроля и коррекции результатов своей деятельности:
+              последовательная совокупность требований, проверка результатов, алгоритм
+              «понял — спланировал — решил — проверил — объяснил».
+            </td>
+          </tr>
+          <tr>
+            <td>Индивидуальные пробелы в предметной подготовке</td>
+            <td>
+              Дополнительные занятия во внеурочное время, индивидуальные задания по повторению
+              конкретного материала, обращение к ранее изученному при объяснении нового.
+            </td>
+          </tr>
+          <tr>
+            <td>Одинаковые существенные пробелы у значительного числа обучающихся</td>
+            <td>
+              Корректировка основной образовательной программы вплоть до формирования
+              образовательной программы компенсирующего уровня.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="representations">
+      <h2>3. Три формы представления математической информации</h2>
+      <p>
+        В средней школе ученики работают с различными формами представления информации:
+        словесной, образно-графической и знаково-символической. Усвоение каждой формы и умение
+        переводить текст из одной формы в другую способствуют пониманию математики.
+      </p>
+
+      <table>
+        <caption>Формы представления и учебные действия</caption>
+        <thead>
+          <tr>
+            <th>Форма</th>
+            <th>Примеры</th>
+            <th>Что должен уметь ученик</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Словесная</td>
+            <td>
+              Текст задачи, условие, вопрос, научные термины, описание ситуации.
+            </td>
+            <td>
+              Понять условие, выделить данные и вопрос, пересказать своими словами,
+              определить, что требуется найти.
+            </td>
+          </tr>
+          <tr>
+            <td>Образно-графическая</td>
+            <td>
+              Схема, чертёж, график, рисунок, диаграмма, таблица, координатная плоскость.
+            </td>
+            <td>
+              Найти нужные элементы, понять взаимное расположение, перевести график в числа,
+              построить схему по условию.
+            </td>
+          </tr>
+          <tr>
+            <td>Знаково-символическая</td>
+            <td>
+              Числа, переменные, формулы, уравнения, неравенства, математические знаки.
+            </td>
+            <td>
+              Записать условие формулой, выбрать операцию, выполнить преобразование,
+              проверить результат и интерпретировать ответ.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Полезные тренировочные форматы</h3>
+      <ul>
+        <li>Дано только слово — ученик рисует схему.</li>
+        <li>Дан только рисунок — ученик составляет текст задачи.</li>
+        <li>Дана только формула — ученик придумывает сюжетную задачу.</li>
+        <li>Дан график — ученик описывает зависимость словами.</li>
+        <li>Дана таблица — ученик формулирует вывод или вопрос.</li>
+        <li>Дана диаграмма — ученик находит максимум, минимум и разницу.</li>
+      </ul>
+
+      <div class="callout">
+        <p>
+          <strong>Методический акцент:</strong> слабый ученик часто «теряется» не в вычислении,
+          а в переводе: текст → формула, рисунок → свойство, график → число, условие → вопрос.
+        </p>
+      </div>
+    </section>
+
+    <section id="problems-base">
+      <h2>4. Проблемы по итогам ЕГЭ: базовый уровень</h2>
+      <p>
+        Модель ЕГЭ базового уровня предназначена для аттестации обучающихся, не планирующих
+        получение профессии со специальными требованиями к математической подготовке.
+        Работа состоит из 20 заданий с кратким ответом.
+      </p>
+      <p>
+        Успешность выполнения заданий базового уровня, кроме заданий 13, 17, 19, 20, выше 60%.
+        Свыше 80% участников успешно справились с заданиями 1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 14, 18.
+      </p>
+
+      <h3>Группы участников базового уровня</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Группа</th>
+            <th>Тестовый балл</th>
+            <th>Первичный балл</th>
+            <th>Описание уровня подготовки</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Группа 1</td>
+            <td>2</td>
+            <td>0–6</td>
+            <td>Наиболее низкий уровень, нет устойчивых навыков счёта и чтения.</td>
+          </tr>
+          <tr>
+            <td>Группа 2</td>
+            <td>3</td>
+            <td>7–11</td>
+            <td>Низкий уровень. Выполняют задания на прямой подсчёт, ошибаются в процентах.</td>
+          </tr>
+          <tr>
+            <td>Группа 3</td>
+            <td>4</td>
+            <td>12–16</td>
+            <td>Базовый уровень для бытовых расчётов. Слабые логические построения компенсируются вычислительными навыками.</td>
+          </tr>
+          <tr>
+            <td>Группа 4</td>
+            <td>5</td>
+            <td>17–20</td>
+            <td>Наиболее подготовленные. Выбор базового экзамена осознанный.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p>
+          <strong>Обучающиеся, балансирующие на грани минимального балла</strong> по базовому уровню,
+          относятся к первым двум группам. Они выполняют не более 11 заданий.
+        </p>
+      </div>
+
+      <h3>Задания, на которые нужно обратить внимание в первую очередь</h3>
+      <ul>
+        <li>Практико-ориентированные задания на чтение графиков, например задание 11.</li>
+        <li>Сопоставление величин, например задание 9.</li>
+        <li>Бытовые расчёты, например задание 6.</li>
+        <li>Работа с формулой, например задание 4.</li>
+        <li>Чтение графика функции и графика производной, например задание 14.</li>
+        <li>Вычислительные примеры, задания 1 и 2.</li>
+        <li>Простейшая задача на доли и проценты, задание 3.</li>
+        <li>Вычислительная текстовая задача, задание 12.</li>
+        <li>Решение уравнений, задание 7.</li>
+        <li>Простейшая геометрическая задача, задание 8.</li>
+        <li>Вычисление вероятности события, задание 10.</li>
+      </ul>
+    </section>
+
+    <section id="problems-profile">
+      <h2>5. Проблемы по итогам ЕГЭ: профильный уровень</h2>
+      <p>
+        Модель профильного уровня предназначена для отбора в вузы с различными требованиями
+        к математической подготовке. Работа состоит из двух частей: задания с кратким ответом
+        и задания с развёрнутым ответом.
+      </p>
+      <p>
+        Участники профильного экзамена демонстрируют высокую степень овладения базовыми умениями:
+        проценты и доли, округление, чтение графиков, простейшие геометрические умения.
+        Первые пять заданий практически по всем вариантам выполнены на высоком уровне.
+      </p>
+
+      <h3>Группы участников профильного уровня</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Группа</th>
+            <th>Тестовый балл</th>
+            <th>Первичный балл</th>
+            <th>Описание уровня подготовки</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Группа 1, минимальный</td>
+            <td>0–23</td>
+            <td>0–6</td>
+            <td>Не обладают математическими умениями на базовом уровне.</td>
+          </tr>
+          <tr>
+            <td>Группа 2, базовый 1</td>
+            <td>27–50</td>
+            <td>7–10</td>
+            <td>Освоили курс на базовом уровне, но недостаточно для технических специальностей.</td>
+          </tr>
+          <tr>
+            <td>Группа 3, базовый 2</td>
+            <td>56–68</td>
+            <td>11–13</td>
+            <td>Успешно освоили базовый курс, близки к следующему уровню.</td>
+          </tr>
+          <tr>
+            <td>Группа 4, повышенный</td>
+            <td>70–86</td>
+            <td>14–22</td>
+            <td>Достаточный уровень для большинства специальностей.</td>
+          </tr>
+          <tr>
+            <td>Группа 5, высокий</td>
+            <td>88–100</td>
+            <td>23–32</td>
+            <td>Высокие требования к математической компетентности.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Рекомендации по подготовке</h3>
+      <p>
+        Для подготовки обучающихся со слабой математической подготовкой в первую очередь
+        следует обратить внимание на задания с высокими средними процентами выполнения:
+        вычислительная текстовая задача, чтение графиков и диаграмм, наглядная геометрия,
+        вероятность, решение уравнений. Для прохождения аттестационного рубежа обязательно
+        рассматривать задания со средним уровнем выполнения около 50–80%.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Важно:</strong> при выборе уровня экзамена обучающимися со слабой подготовкой
+          нужно помочь им реалистично оценить свои возможности и выбрать посильный уровень.
+        </p>
+      </div>
+    </section>
+
+    <section id="program">
+      <h2>6. Корректировка программы и компенсирующий уровень</h2>
+      <p>
+        С учётом того, что существенный вклад в низкие результаты вносят пробелы в освоении
+        курса 5–9 классов, в программу следует включить повторное прохождение ключевых разделов
+        основной школы.
+      </p>
+
+      <h3>Компенсирующая базовая программа, 10–11 классы</h3>
+      <p>
+        Содержит расширенный блок повторения и предназначена для обучающихся, не имеющих
+        достаточной подготовки для успешного освоения разделов алгебры, геометрии, статистики
+        и начал анализа.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Общая нагрузка компенсирующей программы:</strong> 315 часов за два года,
+          5 часов в неделю в 10 классе, 4 часа в неделю в 11 классе.
+        </li>
+        <li>
+          <strong>Основная базовая программа:</strong> 280 часов за два года,
+          по 4 часа в неделю.
+        </li>
+      </ul>
+
+      <h3>Ключевые содержательные линии</h3>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">алгебра</span>
+          <h3>Числа и выражения</h3>
+          <p>Натуральные числа, дроби, проценты, степени, корни, логарифмы, тригонометрия.</p>
+        </article>
+        <article class="card">
+          <span class="tag">алгебра</span>
+          <h3>Уравнения и неравенства</h3>
+          <p>Линейные, квадратные, тригонометрические, показательные, логарифмические, иррациональные.</p>
+        </article>
+        <article class="card">
+          <span class="tag">алгебра</span>
+          <h3>Функции</h3>
+          <p>Линейная, квадратичная, тригонометрические, показательная, логарифмическая, степенная.</p>
+        </article>
+        <article class="card">
+          <span class="tag">анализ</span>
+          <h3>Начала анализа</h3>
+          <p>Производная, касательная, экстремумы, первообразная, интеграл.</p>
+        </article>
+        <article class="card">
+          <span class="tag">геометрия</span>
+          <h3>Фигуры и отношения</h3>
+          <p>Треугольники, четырёхугольники, окружность, многогранники, тела вращения.</p>
+        </article>
+        <article class="card">
+          <span class="tag">вероятность</span>
+          <h3>Статистика</h3>
+          <p>Таблицы, диаграммы, средние, вероятность, комбинаторика, случайные величины.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <p>
+          <strong>Важно:</strong> подготовка к экзамену не должна подменять понимание математики.
+          Иначе учащиеся учатся угадывать ответы, но не умеют читать условие, строить модель,
+          читать график и объяснять решение.
+        </p>
+      </div>
+    </section>
+
+    <section id="methods">
+      <h2>7. Методика организации учебной деятельности</h2>
+      <p>
+        Наименее эффективный способ подготовки — механическое прорешивание типовых вариантов ЕГЭ.
+        Следует вести систематическое освоение и повторение школьного курса.
+      </p>
+
+      <h3>Этапы работы над заданием</h3>
+      <ol class="algorithm">
+        <li>Внимательно прочитать условие, выделить ключевые моменты.</li>
+        <li>Выполнить вычисления или рассуждения, обычно нужно сделать один-два шага.</li>
+        <li>Зафиксировать полученный ответ.</li>
+        <li>
+          Проверить правильность ответа: решить обратную задачу, подставить корни в уравнение,
+          оценить ответ прикидкой, проверить реалистичность результата.
+        </li>
+        <li>Прочитать ещё раз вопрос и убедиться, что ответ получен именно на него.</li>
+      </ol>
+
+      <div class="callout">
+        <p>
+          После прохождения всех этапов решения задания у обучающегося должно сформироваться
+          внутреннее убеждение: <strong>«Я сделал задание верно!»</strong>
+        </p>
+      </div>
+
+      <h3>Как усилить традиционное упражнение</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Традиционный вариант</th>
+            <th>Усиленный вариант</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Найдите значение выражения.</td>
+            <td>
+              Найдите значение выражения. Какой порядок действий вы выбрали? Почему?
+              Проверьте знаки и результаты промежуточных действий. Как вы узнали, что ответ верен?
+            </td>
+          </tr>
+          <tr>
+            <td>Прочитайте график функции.</td>
+            <td>
+              Прочитайте график. Что отложено по осям? В каких единицах? Найдите нужную точку.
+              Какой вопрос задачи? Как ответ связан с графиком?
+            </td>
+          </tr>
+          <tr>
+            <td>Решите задачу на проценты.</td>
+            <td>
+              Решите задачу на проценты. Какая величина принимается за 100%? Что увеличивается
+              или уменьшается? Выполните прикидку ответа. Объясните выбор действия.
+            </td>
+          </tr>
+          <tr>
+            <td>Найдите площадь фигуры.</td>
+            <td>
+              Найдите площадь фигуры. Какая это фигура? Какие данные известны? Нарисуйте схему,
+              отметьте известные элементы. Проверьте единицы измерения.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Примеры подборок заданий для базового уровня</h3>
+      <p>
+        При формировании наборов заданий нужно использовать задачи из открытых банков заданий
+        ЕГЭ на официальном сайте ФГБНУ «ФИПИ».
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Тема</th>
+            <th>Рекомендации по формированию набора</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Вычислительные примеры</td>
+            <td>
+              Формировать наборы на все действия: сложение, вычитание, умножение, деление
+              с десятичными и обыкновенными дробями.
+            </td>
+          </tr>
+          <tr>
+            <td>Степени</td>
+            <td>
+              Наборы задач на все действия со степенями с одним или двумя основаниями.
+            </td>
+          </tr>
+          <tr>
+            <td>Проценты</td>
+            <td>
+              Задачи на части и все типы задач на проценты.
+            </td>
+          </tr>
+          <tr>
+            <td>Формулы</td>
+            <td>
+              Использовать формулы текущего материала и простые бытовые зависимости.
+            </td>
+          </tr>
+          <tr>
+            <td>Бытовые расчёты</td>
+            <td>
+              Одно- и двухшаговые задачи на стоимость, округление до целого с недостатком
+              и с избытком.
+            </td>
+          </tr>
+          <tr>
+            <td>Уравнения</td>
+            <td>
+              Линейные, квадратные, иррациональные, показательные, логарифмические.
+              Желательно не усложнять уравнения.
+            </td>
+          </tr>
+          <tr>
+            <td>Геометрия</td>
+            <td>
+              Рисунок воспринимать как изображение взаимного расположения элементов,
+              а не как точный чертёж. Лучше нарисовать свою схему.
+            </td>
+          </tr>
+          <tr>
+            <td>Графики и производная</td>
+            <td>
+              Разбить решение на два этапа: определение знака производной, затем определение
+              модуля значения производной.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p>
+          Ключевые вопросы для слабоуспевающего ученика:
+          <strong>«Как ты это узнал?»</strong>,
+          <strong>«Что означает каждый символ?»</strong>,
+          <strong>«Почему этот способ применим?»</strong>,
+          <strong>«Как ответ связан с графиком или рисунком?»</strong>
+        </p>
+      </div>
+    </section>
+
+    <section id="graphics">
+      <h2>8. Графики, схемы и диаграммы</h2>
+      <p>
+        Ниже приведены схематичные графики и рисунки, аналогичные тем, что встречаются
+        в экзаменационных материалах. Они помогают отрабатывать навыки чтения графиков,
+        определения знака производной, работы с геометрическими телами и планами.
+      </p>
+
+      <div class="callout">
+        <p>
+          <strong>Мини-правило работы с графиком:</strong>
+          сначала оси, затем точки, затем форма графика, затем вывод.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="tag">график функции</span>
+          <h3>1. График функции и интервалы</h3>
+          <p>
+            На рисунке изображён график функции y = f(x). Числа a, b, c, d, e задают
+            интервалы на оси Ox.
+          </p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 320 200" role="img" aria-label="График функции с интервалами на оси x">
+              <title>График функции с интервалами</title>
+              <desc>Схематичный график функции y = f(x). На оси x отмечены точки a, b, c, d, e.</desc>
+
+              <line x1="20" y1="180" x2="300" y2="180" stroke="#000000" stroke-width="1.5"></line>
+              <line x1="160" y1="20" x2="160" y2="180" stroke="#000000" stroke-width="1.5"></line>
+
+              <polygon points="300,180 292,176 292,184" fill="#000000"></polygon>
+              <polygon points="160,20 156,28 164,28" fill="#000000"></polygon>
+
+              <text x="305" y="185" font-size="12" fill="#000000">x</text>
+              <text x="165" y="18" font-size="12" fill="#000000">y</text>
+              <text x="155" y="195" font-size="11" fill="#000000">0</text>
+
+              <path d="M 40,120 C 80,40 120,40 160,100 C 200,160 240,160 280,80"
+                    fill="none" stroke="#000000" stroke-width="2.5"></path>
+
+              <line x1="60" y1="180" x2="60" y2="185" stroke="#000000" stroke-width="1"></line>
+              <text x="55" y="198" font-size="11" fill="#000000">a</text>
+
+              <line x1="100" y1="180" x2="100" y2="185" stroke="#000000" stroke-width="1"></line>
+              <text x="95" y="198" font-size="11" fill="#000000">b</text>
+
+              <line x1="140" y1="180" x2="140" y2="185" stroke="#000000" stroke-width="1"></line>
+              <text x="135" y="198" font-size="11" fill="#000000">c</text>
+
+              <line x1="200" y1="180" x2="200" y2="185" stroke="#000000" stroke-width="1"></line>
+              <text x="195" y="198" font-size="11" fill="#000000">d</text>
+
+              <line x1="240" y1="180" x2="240" y2="185" stroke="#000000" stroke-width="1"></line>
+              <text x="235" y="198" font-size="11" fill="#000000">e</text>
+            </svg>
+          </div>
+
+          <ul class="graph-questions">
+            <li>Что изображено: график функции, график производной или другая зависимость?</li>
+            <li>Где функция положительна, а где отрицательна?</li>
+            <li>На каких интервалах функция возрастает, а на каких убывает?</li>
+            <li>Как точка пересечения с осью x связана с нулём функции?</li>
+            <li>Почему нельзя simply мерить линейкой и полагаться только на рисунок?</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">линейная функция</span>
+          <h3>2. Прямые y = kx + b</h3>
+          <p>
+            Установите соответствие между графиками прямых и угловыми коэффициентами k.
+          </p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Графики прямых вида y = kx + b">
+              <title>Графики прямых</title>
+              <desc>Три прямые: с положительным угловым коэффициентом, с отрицательным и горизонтальная.</desc>
+
+              <g stroke="#000000" stroke-opacity="0.18" stroke-width="0.7">
+                <line x1="20" y1="40" x2="300" y2="40"></line>
+                <line x1="20" y1="80" x2="300" y2="80"></line>
+                <line x1="20" y1="120" x2="300" y2="120"></line>
+                <line x1="20" y1="160" x2="300" y2="160"></line>
+                <line x1="60" y1="20" x2="60" y2="180"></line>
+                <line x1="120" y1="20" x2="120" y2="180"></line>
+                <line x1="180" y1="20" x2="180" y2="180"></line>
+                <line x1="240" y1="20" x2="240" y2="180"></line>
+              </g>
+
+              <line x1="20" y1="100" x2="300" y2="100" stroke="#000000" stroke-width="1.5"></line>
+              <line x1="160" y1="20" x2="160" y2="180" stroke="#000000" stroke-width="1.5"></line>
+
+              <polygon points="300,100 292,96 292,104" fill="#000000"></polygon>
+              <polygon points="160,20 156,28 164,28" fill="#000000"></polygon>
+
+              <line x1="40" y1="180" x2="120" y2="40" stroke="#000000" stroke-width="2"></line>
+              <text x="40" y="190" font-size="11" fill="#000000">A) k &gt; 0</text>
+
+              <line x1="20" y1="60" x2="300" y2="140" stroke="#000000" stroke-width="2" stroke-dasharray="5,3"></line>
+              <text x="220" y="155" font-size="11" fill="#000000">B) k &lt; 0</text>
+
+              <line x1="20" y1="80" x2="300" y2="80" stroke="#000000" stroke-width="2" stroke-dasharray="2,2"></line>
+              <text x="260" y="74" font-size="11" fill="#000000">C) k = 0</text>
+            </svg>
+          </div>
+
+          <ul class="graph-questions">
+            <li>Какая прямая имеет положительный угловой коэффициент?</li>
+            <li>Какая прямая имеет отрицательный угловой коэффициент?</li>
+            <li>Что означает k = 0?</li>
+            <li>Как b влияет на точку пересечения с осью y?</li>
+            <li>Как наклон прямой связан со скоростью изменения величины?</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">стереометрия</span>
+          <h3>3. Объём цилиндров</h3>
+          <p>
+            Даны две кружки цилиндрической формы. Первая кружка в полтора раза выше второй,
+            а вторая втрое шире первой. Во сколько раз объём первой кружки меньше объёма второй?
+          </p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Два цилиндра разной высоты и ширины">
+              <title>Цилиндры</title>
+              <desc>Первый цилиндр выше и уже, второй ниже и шире.</desc>
+
+              <ellipse cx="90" cy="180" rx="30" ry="8" fill="none" stroke="#000000" stroke-width="1.5"></ellipse>
+              <rect x="60" y="60" width="60" height="120" fill="none" stroke="#000000" stroke-width="1.5"></rect>
+              <ellipse cx="90" cy="60" rx="30" ry="8" fill="none" stroke="#000000" stroke-width="1.5"></ellipse>
+              <text x="82" y="195" font-size="11" fill="#000000">1</text>
+
+              <ellipse cx="230" cy="180" rx="60" ry="12" fill="none" stroke="#000000" stroke-width="1.5"></ellipse>
+              <rect x="170" y="120" width="120" height="60" fill="none" stroke="#000000" stroke-width="1.5"></rect>
+              <ellipse cx="230" cy="120" rx="60" ry="12" fill="none" stroke="#000000" stroke-width="1.5"></ellipse>
+              <text x="222" y="195" font-size="11" fill="#000000">2</text>
+            </svg>
+          </div>
+
+          <ul class="graph-questions">
+            <li>Какая фигура выше, а какая шире?</li>
+            <li>Какая формула объёма цилиндра?</li>
+            <li>Что означает «втрое шире»: радиус, диаметр или площадь основания?</li>
+            <li>Почему нельзя сравнивать объёмы только «на глаз»?</li>
+            <li>В каких единицах должен быть ответ?</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">план участка</span>
+          <h3>4. Прямоугольный участок и забор</h3>
+          <p>
+            Участок имеет форму прямоугольника со сторонами 22 м и 30 м. Хозяин планирует
+            обнести его забором и разделить таким же забором на две части, одна из которых
+            имеет форму квадрата. Найдите суммарную длину забора.
+          </p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Прямоугольный участок, разделённый на квадрат и вторую часть">
+              <title>План дачного участка</title>
+              <desc>Прямоугольник 30 на 22 метров разделён внутренней перегородкой так, что слева получается квадрат.</desc>
+
+              <rect x="40" y="40" width="240" height="120" fill="none" stroke="#000000" stroke-width="2"></rect>
+              <line x1="216" y1="40" x2="216" y2="160" stroke="#000000" stroke-width="2" stroke-dasharray="6,3"></line>
+
+              <text x="160" y="30" font-size="12" fill="#000000" text-anchor="middle">30 м</text>
+              <text x="20" y="105" font-size="12" fill="#000000" text-anchor="middle" transform="rotate(-90 20,105)">22 м</text>
+              <text x="128" y="105" font-size="12" fill="#000000" text-anchor="middle">квадрат</text>
+            </svg>
+          </div>
+
+          <ul class="graph-questions">
+            <li>Какая форма у всего участка?</li>
+            <li>Что значит «разделить так, чтобы одна часть была квадратом»?</li>
+            <li>Сколько внешних сторон нужно учесть?</li>
+            <li>Не забыли ли внутреннюю перегородку?</li>
+            <li>Проверьте единицы измерения: метры, квадратные метры или погонные метры?</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">реальная зависимость</span>
+          <h3>5. Скорость и время</h3>
+          <p>
+            График показывает изменение скорости объекта со временем: разгон, равномерное
+            движение, торможение.
+          </p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 360 240" role="img" aria-label="График зависимости скорости от времени">
+              <title>График скорости от времени</title>
+              <desc>Ломаная линия: возрастание, горизонтальный участок, убывание.</desc>
+
+              <line x1="150" y1="30" x2="150" y2="220" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+              <line x1="250" y1="30" x2="250" y2="220" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+              <line x1="50" y1="100" x2="340" y2="100" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+              <line x1="50" y1="150" x2="340" y2="150" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+
+              <line x1="50" y1="200" x2="340" y2="200" stroke="#000000" stroke-width="2"></line>
+              <line x1="70" y1="20" x2="70" y2="220" stroke="#000000" stroke-width="2"></line>
+
+              <polygon points="340,200 332,196 332,204" fill="#000000"></polygon>
+              <polygon points="70,20 66,28 74,28" fill="#000000"></polygon>
+
+              <text x="300" y="224" font-size="12" fill="#000000">время, ч</text>
+              <text x="20" y="30" font-size="12" fill="#000000">скорость,</text>
+              <text x="20" y="45" font-size="12" fill="#000000">км/ч</text>
+              <text x="56" y="214" font-size="12" fill="#000000">O</text>
+
+              <path d="M70 200 L150 90 L250 90 L330 190" fill="none" stroke="#000000" stroke-width="3"></path>
+
+              <line x1="150" y1="90" x2="150" y2="200" stroke="#000000" stroke-width="2" stroke-dasharray="7,5"></line>
+              <line x1="250" y1="90" x2="250" y2="200" stroke="#000000" stroke-width="2" stroke-dasharray="7,5"></line>
+
+              <text x="85" y="75" font-size="12" font-weight="800" fill="#000000">разгон</text>
+              <text x="165" y="75" font-size="12" font-weight="800" fill="#000000">равномерно</text>
+              <text x="270" y="165" font-size="12" font-weight="800" fill="#000000">торможение</text>
+            </svg>
+          </div>
+
+          <ul class="graph-questions">
+            <li>Что происходит с объектом в первый участок движения?</li>
+            <li>На каком промежутке скорость постоянна?</li>
+            <li>Как найти расстояние по графику скорости?</li>
+            <li>Где движение останавливается?</li>
+            <li>Переведите график в словесное описание ситуации.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="tag">диаграмма</span>
+          <h3>6. Столбчатая диаграмма приоритетов</h3>
+          <p>
+            Условная диаграмма показывает, на какие темы стоит обратить внимание
+            при подготовке обучающихся со слабой базой.
+          </p>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 430 280" role="img" aria-label="Столбчатая диаграмма условных приоритетов подготовки">
+              <title>Столбчатая диаграмма</title>
+              <desc>Горизонтальные столбцы: графики, расчёты, формулы, геометрия, производная.</desc>
+
+              <text x="16" y="24" font-size="13" font-weight="800" fill="#000000">Условная диаграмма приоритетов подготовки</text>
+
+              <line x1="205" y1="45" x2="205" y2="245" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+              <line x1="270" y1="45" x2="270" y2="245" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+              <line x1="335" y1="45" x2="335" y2="245" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+              <line x1="400" y1="45" x2="400" y2="245" stroke="#000000" stroke-width="1" stroke-dasharray="4,4" stroke-opacity="0.25"></line>
+
+              <line x1="140" y1="245" x2="410" y2="245" stroke="#000000" stroke-width="2"></line>
+              <line x1="140" y1="40" x2="140" y2="245" stroke="#000000" stroke-width="2"></line>
+
+              <text x="136" y="262" font-size="12" fill="#000000">0</text>
+              <text x="201" y="262" font-size="12" fill="#000000">25</text>
+              <text x="266" y="262" font-size="12" fill="#000000">50</text>
+              <text x="331" y="262" font-size="12" fill="#000000">75</text>
+              <text x="396" y="262" font-size="12" fill="#000000">100</text>
+
+              <text x="130" y="76" font-size="12" fill="#000000" text-anchor="end">графики</text>
+              <rect x="140" y="60" width="244" height="24" fill="#000000" stroke="#000000" stroke-width="1"></rect>
+              <text x="390" y="76" font-size="12" fill="#000000">94%</text>
+
+              <text x="130" y="116" font-size="12" fill="#000000" text-anchor="end">расчёты</text>
+              <rect x="140" y="100" width="234" height="24" fill="#000000" stroke="#000000" stroke-width="1"></rect>
+              <text x="380" y="116" font-size="12" fill="#000000">90%</text>
+
+              <text x="130" y="156" font-size="12" fill="#000000" text-anchor="end">формулы</text>
+              <rect x="140" y="140" width="224" height="24" fill="#000000" stroke="#000000" stroke-width="1"></rect>
+              <text x="370" y="156" font-size="12" fill="#000000">86%</text>
+
+              <text x="130" y="196" font-size="12" fill="#000000" text-anchor="end">геометрия</text>
+              <rect x="140" y="180" width="166" height="24" fill="#000000" stroke="#000000" stroke-width="1"></rect>
+              <text x="312" y="196" font-size="12" fill="#000000">64%</text>
+
+              <text x="130" y="236" font-size="12" fill="#000000" text-anchor="end">производная</text>
+              <rect x="140" y="220" width="125" height="24" fill="#000000" stroke="#000000" stroke-width="1"></rect>
+              <text x="271" y="236" font-size="12" fill="#000000">48%</text>
+            </svg>
+          </div>
+
+          <ul class="graph-questions">
+            <li>Какой показатель самый высокий?</li>
+            <li>Какой самый низкий?</li>
+            <li>На сколько процентов одна тема опережает другую?</li>
+            <li>Какую тему нужно повторять в первую очередь?</li>
+            <li>Переведите диаграмму в короткий текстовый вывод.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout">
+        <p>
+          <strong>Методический акцент:</strong>
+          слабый ученик часто «видит» график, но не понимает его как модель.
+          Нужно регулярно задавать вопросы:
+          «Что отложено по осям?», «В каких единицах?», «Что означает эта точка?»,
+          «Где функция растёт?», «Как это связано с условием задачи?».
+        </p>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <h2>9. Формирующее оценивание</h2>
+      <p>
+        Формирующее оценивание — это оценивание для обучения. Оно помогает учителю и ученику понять,
+        насколько успешно идёт сам учебный процесс, а не только зафиксировать итоговый результат.
+      </p>
+
+      <h3>Принципы</h3>
+      <ul>
+        <li>Оценивание ученика относительно его самого, а не относительно других.</li>
+        <li>Проверка развития навыков, а не приписывание способностей.</li>
+        <li>Быстрая и оперативная обратная связь.</li>
+        <li>Поиск лучших учебных достижений, а не только типичных ошибок.</li>
+        <li>Открытость и понятность критериев.</li>
+        <li>Регулярность: оценивание встроено в урок, а не только в контрольную работу.</li>
+      </ul>
+
+      <table>
+        <caption>Виды оценивания на уроках математики</caption>
+        <thead>
+          <tr>
+            <th>Вид</th>
+            <th>Когда проводится</th>
+            <th>Цель</th>
+            <th>Инструменты</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Предварительное</td>
+            <td>В начале года или перед новой темой.</td>
+            <td>
+              Выяснить уровень готовности, обнаружить пробелы в базовых умениях,
+              создать мотивацию и согласовать цели.
+            </td>
+            <td>
+              Беседа, мини-диагностика, устный счёт, работа с графиком или таблицей,
+              обсуждение критериев.
+            </td>
+          </tr>
+          <tr>
+            <td>Текущее</td>
+            <td>В процессе обучения.</td>
+            <td>
+              Констатировать достижения, развивать самостоятельность,
+              корректировать способ действия.
+            </td>
+            <td>
+              Тест, анализ ошибки, решение проблемы, самооценка, взаимопроверка,
+              карточки с алгоритмом.
+            </td>
+          </tr>
+          <tr>
+            <td>Промежуточное</td>
+            <td>После большой темы или части курса.</td>
+            <td>
+              Проверить соответствие результата требованиям и довести до нужного уровня.
+            </td>
+            <td>
+              Опорный конспект, схема, дидактическая игра, создание текста задачи,
+              мини-проект.
+            </td>
+          </tr>
+          <tr>
+            <td>Итоговое</td>
+            <td>После изучения курса или его части.</td>
+            <td>
+              Зафиксировать уровень освоения знаний и умений.
+            </td>
+            <td>
+              Комбинированная проверочная работа, дискуссия, защита решения.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="checklist">
+      <h2>10. Чек-лист учителя математики</h2>
+      <p>
+        Используйте этот список для планирования работы с классом, где высокая доля обучающихся
+        рискует не преодолеть минимальный порог.
+      </p>
+
+      <ul class="checklist">
+        <li>Проведена диагностика: вычислительные навыки, чтение графиков, геометрия, логика, самоконтроль.</li>
+        <li>Определены 3–5 ключевых дефицитов класса.</li>
+        <li>Скорректирована рабочая программа, при необходимости — до компенсирующего уровня.</li>
+        <li>Включён расширенный блок повторения ключевых разделов 5–9 классов.</li>
+        <li>Подготовлены индивидуальные или групповые задания для ликвидации пробелов.</li>
+        <li>Ученики умеют пересказывать условие своими словами.</li>
+        <li>Ученики выделяют данные, вопрос и единицы измерения.</li>
+        <li>Ученики переводят текст в схему, таблицу, формулу или график.</li>
+        <li>Отрабатываются все этапы решения задания: чтение, вычисление, фиксация ответа, проверка.</li>
+        <li>Используются наборы задач из открытого банка ФИПИ.</li>
+        <li>Задания группируются по темам, а не решаются подряд в формате варианта.</li>
+        <li>Учащиеся умеют проверять ответ: обратная задача, подстановка, прикидка, реалистичность.</li>
+        <li>Ученики читают графики: оси, единицы измерения, нули, промежутки знакопостоянства, наклон.</li>
+        <li>В геометрии ученики рисуют схему, отмечают известные элементы и проверяют единицы измерения.</li>
+        <li>Ученики умеют объяснять выбор формулы и способа решения.</li>
+        <li>Учитель регулярно фиксирует мини-успехи ученика, формируя убеждение «Я сделал верно!».</li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>О проекте</h2>
+      <div class="two-col">
+        <article class="card">
+          <h3>Статус проекта</h3>
+          <p>
+            Независимый бесплатный социальный офлайн-ресурс для учителей математики, методистов,
+            классных руководителей, тьюторов и педагогических наставников.
+          </p>
+          <p>
+            Проект не является официальным ресурсом органа образования и не заменяет
+            профессиональную переподготовку или повышение квалификации.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Методика</h3>
+          <p>
+            Материал построен на идее адресной работы с учебными рисками: сначала диагностика,
+            затем корректировка программы, затем системный урок и формирующее оценивание.
+          </p>
+          <p>
+            Особое внимание уделяется принципу приоритета понимания над запоминанием,
+            работе с тремя формами представления информации, графикам, таблицам,
+            диаграммам и геометрическим моделям.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Актуальность</h3>
+          <p>
+            Основой служат методические рекомендации И.В. Ященко, А.В. Семенова, 2020 г.
+            Формат экзаменационных заданий может изменяться, поэтому перед практическим использованием
+            нужно сверять нумерацию заданий и критерии с действующей спецификацией.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Офлайн-формат</h3>
+          <p>
+            Страница работает без интернета, не собирает персональные данные, не содержит рекламы
+            и может быть сохранена на компьютер, флеш-накопитель или распечатана в PDF.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="support-card">
+        <h2>Поддержать проект</h2>
+
+        <p>
+          Приложение бесплатное, без рекламы и без сбора персональных данных.
+        </p>
+
+        <p>
+          Проект входит в экосистему независимых офлайн-инструментов ANTI-AI SHIELD.
+          Поддержка добровольная и не влияет на доступ к материалам.
+        </p>
+
+        <div class="inline-control">
+          <span><strong>Телефон для перевода:</strong></span>
+          <a class="phone" href="tel:+79202275676">+7 920 227-56-76</a>
+          <button class="btn small" type="button" data-action="copy-phone">Копировать номер</button>
+        </div>
+
+        <p>
+          Если вы не можете поддержать деньгами, вы всё равно помогаете проекту:
+          сообщайте об ошибках, предлагайте улучшения и переводите материалы.
+        </p>
+
+        <p>
+          <strong>Экосистема проектов:</strong>
+          <a href="https://ancf-hue.github.io/" target="_blank" rel="noopener noreferrer">ANTI-AI SHIELD</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      анти ии qwen академия • бесплатный html-проект • методические рекомендации • математика • 2027
+    </div>
+  </footer>
+
+  <div id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    "use strict";
+
+    const PHONE_TEXT = "+7 920 227-56-76";
+
+    function showToast(message, type = "success") {
+      const region = document.getElementById("toastRegion");
+      if (!region) return;
+
+      const toast = document.createElement("div");
+      toast.className = "toast" + (type === "error" ? " error" : "");
+      toast.textContent = message;
+      region.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3200);
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        const ok = document.execCommand("copy");
+        if (ok) {
+          showToast("Номер скопирован в буфер обмена.");
+        } else {
+          showToast("Не удалось скопировать. Номер: " + text, "error");
+        }
+      } catch (error) {
+        showToast("Не удалось скопировать. Номер: " + text, "error");
+      }
+
+      textarea.remove();
+    }
+
+    async function copyPhone() {
+      const textToCopy = PHONE_TEXT;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          showToast("Номер скопирован в буфер обмена.");
+          return;
+        } catch (error) {
+          fallbackCopy(textToCopy);
+          return;
+        }
+      }
+
+      fallbackCopy(textToCopy);
+    }
+
+    document.addEventListener("click", (event) => {
+      const copyButton = event.target.closest("[data-action='copy-phone']");
+      if (copyButton) {
+        event.preventDefault();
+        copyPhone();
+      }
+    });
+  </script>
+</body>
+</html>
